@@ -1,0 +1,4346 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "CineAgent Mock Cinema API",
+    "description": "A mock movie-ticket booking backend for development and testing.",
+    "version": "1.0.0"
+  },
+  "paths": {
+    "/": {
+      "get": {
+        "tags": [
+          "root"
+        ],
+        "summary": "Root",
+        "operationId": "root__get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Root"
+                },
+                "example": {
+                  "name": "CineAgent Mock Cinema API",
+                  "docs": "/docs",
+                  "endpoints": [
+                    "/movies",
+                    "/theatres",
+                    "/screens",
+                    "/shows",
+                    "/bookings",
+                    "/payments"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/movies": {
+      "get": {
+        "tags": [
+          "movies"
+        ],
+        "summary": "List Movies",
+        "operationId": "list_movies_movies_get",
+        "parameters": [
+          {
+            "name": "skip",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "default": 0,
+              "title": "Skip"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "default": 200,
+              "title": "Limit"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/MovieOut"
+                  },
+                  "title": "Response List Movies Movies Get"
+                },
+                "example": [
+                  {
+                    "title": "Night Train",
+                    "original_title": "Night Train",
+                    "overview": "A journey across India.",
+                    "poster_url": null,
+                    "backdrop_url": null,
+                    "release_date": "2026-11-01",
+                    "runtime": 125,
+                    "rating": 7.5,
+                    "vote_count": 400,
+                    "original_language": "en",
+                    "genres": "Drama",
+                    "id": 1,
+                    "tmdb_id": 12345,
+                    "created_at": "2026-12-15T12:00:00",
+                    "updated_at": "2026-12-15T12:00:00"
+                  }
+                ]
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/movies/search": {
+      "get": {
+        "tags": [
+          "movies"
+        ],
+        "summary": "Search Tmdb Movies",
+        "operationId": "search_tmdb_movies_movies_search_get",
+        "parameters": [
+          {
+            "name": "query",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "title": "Query"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "default": 1,
+              "title": "Page"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/TMDBMovie"
+                  }
+                },
+                "example": [
+                  {
+                    "title": "Night Train",
+                    "original_title": "Night Train",
+                    "overview": "A journey across India.",
+                    "poster_url": null,
+                    "backdrop_url": null,
+                    "release_date": "2026-11-01",
+                    "runtime": 125,
+                    "rating": 7.5,
+                    "vote_count": 400,
+                    "original_language": "en",
+                    "genres": "Drama",
+                    "tmdb_id": 12345
+                  }
+                ]
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "TMDB error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "detail": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/movies/now-playing": {
+      "get": {
+        "tags": [
+          "movies"
+        ],
+        "summary": "Now Playing",
+        "operationId": "now_playing_movies_now_playing_get",
+        "parameters": [
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "default": 1,
+              "title": "Page"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/TMDBMovie"
+                  }
+                },
+                "example": [
+                  {
+                    "title": "Night Train",
+                    "original_title": "Night Train",
+                    "overview": "A journey across India.",
+                    "poster_url": null,
+                    "backdrop_url": null,
+                    "release_date": "2026-11-01",
+                    "runtime": 125,
+                    "rating": 7.5,
+                    "vote_count": 400,
+                    "original_language": "en",
+                    "genres": "Drama",
+                    "tmdb_id": 12345
+                  }
+                ]
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "TMDB error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "detail": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/movies/{movie_id}": {
+      "get": {
+        "tags": [
+          "movies"
+        ],
+        "summary": "Get Movie",
+        "operationId": "get_movie_movies__movie_id__get",
+        "parameters": [
+          {
+            "name": "movie_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Movie Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MovieOut"
+                },
+                "example": {
+                  "title": "Night Train",
+                  "original_title": "Night Train",
+                  "overview": "A journey across India.",
+                  "poster_url": null,
+                  "backdrop_url": null,
+                  "release_date": "2026-11-01",
+                  "runtime": 125,
+                  "rating": 7.5,
+                  "vote_count": 400,
+                  "original_language": "en",
+                  "genres": "Drama",
+                  "id": 1,
+                  "tmdb_id": 12345,
+                  "created_at": "2026-12-15T12:00:00",
+                  "updated_at": "2026-12-15T12:00:00"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "detail": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "movies"
+        ],
+        "summary": "Edit Movie",
+        "operationId": "edit_movie_movies__movie_id__put",
+        "parameters": [
+          {
+            "name": "movie_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Movie Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MovieUpdate"
+              },
+              "example": {
+                "title": "Night Train",
+                "original_title": "Night Train",
+                "overview": "A journey across India.",
+                "poster_url": null,
+                "backdrop_url": null,
+                "release_date": "2026-11-01",
+                "runtime": 125,
+                "rating": 7.5,
+                "vote_count": 400,
+                "original_language": "en",
+                "genres": "Drama"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MovieOut"
+                },
+                "example": {
+                  "title": "Night Train",
+                  "original_title": "Night Train",
+                  "overview": "A journey across India.",
+                  "poster_url": null,
+                  "backdrop_url": null,
+                  "release_date": "2026-11-01",
+                  "runtime": 125,
+                  "rating": 7.5,
+                  "vote_count": 400,
+                  "original_language": "en",
+                  "genres": "Drama",
+                  "id": 1,
+                  "tmdb_id": 12345,
+                  "created_at": "2026-12-15T12:00:00",
+                  "updated_at": "2026-12-15T12:00:00"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "detail": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "movies"
+        ],
+        "summary": "Remove Movie",
+        "operationId": "remove_movie_movies__movie_id__delete",
+        "parameters": [
+          {
+            "name": "movie_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Movie Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Deleted"
+                },
+                "example": {
+                  "deleted": true
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "detail": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/movies/import": {
+      "post": {
+        "tags": [
+          "movies"
+        ],
+        "summary": "Import Movie",
+        "operationId": "import_movie_movies_import_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MovieImportRequest"
+              },
+              "example": {
+                "tmdb_id": 12345
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MovieOut"
+                },
+                "example": {
+                  "title": "Night Train",
+                  "original_title": "Night Train",
+                  "overview": "A journey across India.",
+                  "poster_url": null,
+                  "backdrop_url": null,
+                  "release_date": "2026-11-01",
+                  "runtime": 125,
+                  "rating": 7.5,
+                  "vote_count": 400,
+                  "original_language": "en",
+                  "genres": "Drama",
+                  "id": 1,
+                  "tmdb_id": 12345,
+                  "created_at": "2026-12-15T12:00:00",
+                  "updated_at": "2026-12-15T12:00:00"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "TMDB error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "detail": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/theatres": {
+      "get": {
+        "tags": [
+          "theatres"
+        ],
+        "summary": "List Theatres",
+        "operationId": "list_theatres_theatres_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/TheatreOut"
+                  },
+                  "type": "array",
+                  "title": "Response List Theatres Theatres Get"
+                },
+                "example": [
+                  {
+                    "name": "City Cinema",
+                    "city": "Chennai",
+                    "area": "Central",
+                    "address": "1 Station Road",
+                    "latitude": 13.08,
+                    "longitude": 80.27,
+                    "description": "Multiplex",
+                    "id": 1,
+                    "created_at": "2026-12-15T12:00:00",
+                    "updated_at": "2026-12-15T12:00:00"
+                  }
+                ]
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "theatres"
+        ],
+        "summary": "Create Theatre",
+        "operationId": "create_theatre_theatres_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TheatreCreate"
+              },
+              "example": {
+                "name": "City Cinema",
+                "city": "Chennai",
+                "area": "Central",
+                "address": "1 Station Road",
+                "latitude": 13.08,
+                "longitude": 80.27,
+                "description": "Multiplex"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TheatreOut"
+                },
+                "example": {
+                  "name": "City Cinema",
+                  "city": "Chennai",
+                  "area": "Central",
+                  "address": "1 Station Road",
+                  "latitude": 13.08,
+                  "longitude": 80.27,
+                  "description": "Multiplex",
+                  "id": 1,
+                  "created_at": "2026-12-15T12:00:00",
+                  "updated_at": "2026-12-15T12:00:00"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/theatres/{theatre_id}": {
+      "get": {
+        "tags": [
+          "theatres"
+        ],
+        "summary": "Get Theatre",
+        "operationId": "get_theatre_theatres__theatre_id__get",
+        "parameters": [
+          {
+            "name": "theatre_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Theatre Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TheatreOut"
+                },
+                "example": {
+                  "name": "City Cinema",
+                  "city": "Chennai",
+                  "area": "Central",
+                  "address": "1 Station Road",
+                  "latitude": 13.08,
+                  "longitude": 80.27,
+                  "description": "Multiplex",
+                  "id": 1,
+                  "created_at": "2026-12-15T12:00:00",
+                  "updated_at": "2026-12-15T12:00:00"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "detail": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "theatres"
+        ],
+        "summary": "Update Theatre",
+        "operationId": "update_theatre_theatres__theatre_id__put",
+        "parameters": [
+          {
+            "name": "theatre_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Theatre Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TheatreUpdate"
+              },
+              "example": {
+                "name": "City Cinema",
+                "city": "Chennai",
+                "area": "Central",
+                "address": "1 Station Road",
+                "latitude": 13.08,
+                "longitude": 80.27,
+                "description": "Multiplex"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TheatreOut"
+                },
+                "example": {
+                  "name": "City Cinema",
+                  "city": "Chennai",
+                  "area": "Central",
+                  "address": "1 Station Road",
+                  "latitude": 13.08,
+                  "longitude": 80.27,
+                  "description": "Multiplex",
+                  "id": 1,
+                  "created_at": "2026-12-15T12:00:00",
+                  "updated_at": "2026-12-15T12:00:00"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "detail": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "theatres"
+        ],
+        "summary": "Delete Theatre",
+        "operationId": "delete_theatre_theatres__theatre_id__delete",
+        "parameters": [
+          {
+            "name": "theatre_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Theatre Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Deleted"
+                },
+                "example": {
+                  "deleted": true
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "detail": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/screens": {
+      "get": {
+        "tags": [
+          "screens"
+        ],
+        "summary": "List Screens",
+        "operationId": "list_screens_screens_get",
+        "parameters": [
+          {
+            "name": "theatre_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Theatre Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/ScreenOut"
+                  },
+                  "title": "Response List Screens Screens Get"
+                },
+                "example": [
+                  {
+                    "theatre_id": 1,
+                    "name": "Screen 1",
+                    "screen_number": 1,
+                    "screen_type": "2D",
+                    "total_seats": 80,
+                    "id": 1,
+                    "created_at": "2026-12-15T12:00:00",
+                    "updated_at": "2026-12-15T12:00:00"
+                  }
+                ]
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "screens"
+        ],
+        "summary": "Create Screen",
+        "operationId": "create_screen_screens_post",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ScreenCreate"
+              },
+              "example": {
+                "theatre_id": 1,
+                "name": "Screen 1",
+                "screen_number": 1,
+                "screen_type": "2D",
+                "total_seats": 80
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ScreenOut"
+                },
+                "example": {
+                  "theatre_id": 1,
+                  "name": "Screen 1",
+                  "screen_number": 1,
+                  "screen_type": "2D",
+                  "total_seats": 80,
+                  "id": 1,
+                  "created_at": "2026-12-15T12:00:00",
+                  "updated_at": "2026-12-15T12:00:00"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/screens/{screen_id}": {
+      "put": {
+        "tags": [
+          "screens"
+        ],
+        "summary": "Update Screen",
+        "operationId": "update_screen_screens__screen_id__put",
+        "parameters": [
+          {
+            "name": "screen_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Screen Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ScreenUpdate"
+              },
+              "example": {
+                "name": "Screen 1",
+                "screen_number": 1,
+                "screen_type": "2D",
+                "total_seats": 80
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ScreenOut"
+                },
+                "example": {
+                  "theatre_id": 1,
+                  "name": "Screen 1",
+                  "screen_number": 1,
+                  "screen_type": "2D",
+                  "total_seats": 80,
+                  "id": 1,
+                  "created_at": "2026-12-15T12:00:00",
+                  "updated_at": "2026-12-15T12:00:00"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "detail": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "screens"
+        ],
+        "summary": "Delete Screen",
+        "operationId": "delete_screen_screens__screen_id__delete",
+        "parameters": [
+          {
+            "name": "screen_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Screen Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Deleted"
+                },
+                "example": {
+                  "deleted": true
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "detail": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/screens/{screen_id}/seats": {
+      "get": {
+        "tags": [
+          "screens"
+        ],
+        "summary": "Get Screen Seats",
+        "operationId": "get_screen_seats_screens__screen_id__seats_get",
+        "parameters": [
+          {
+            "name": "screen_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Screen Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/SeatOut"
+                  },
+                  "title": "Response Get Screen Seats Screens  Screen Id  Seats Get"
+                },
+                "example": [
+                  {
+                    "id": 11,
+                    "screen_id": 1,
+                    "row_label": "A",
+                    "seat_number": 1,
+                    "seat_code": "A1",
+                    "seat_type": "REGULAR",
+                    "price_multiplier": 1.0
+                  }
+                ]
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/screens/{screen_id}/generate-seats": {
+      "post": {
+        "tags": [
+          "screens"
+        ],
+        "summary": "Generate Screen Seats",
+        "operationId": "generate_screen_seats_screens__screen_id__generate_seats_post",
+        "parameters": [
+          {
+            "name": "screen_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Screen Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GenerateSeatsRequest"
+              },
+              "example": {
+                "rows": [
+                  {
+                    "row_label": "A",
+                    "seat_type": "REGULAR",
+                    "count": 10,
+                    "price_multiplier": 1.0
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/SeatOut"
+                  },
+                  "title": "Response Generate Screen Seats Screens  Screen Id  Generate Seats Post"
+                },
+                "example": [
+                  {
+                    "id": 11,
+                    "screen_id": 1,
+                    "row_label": "A",
+                    "seat_number": 1,
+                    "seat_code": "A1",
+                    "seat_type": "REGULAR",
+                    "price_multiplier": 1.0
+                  }
+                ]
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "detail": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Reservation or state conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "detail": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/shows": {
+      "get": {
+        "tags": [
+          "shows"
+        ],
+        "summary": "List Shows",
+        "operationId": "list_shows_shows_get",
+        "parameters": [
+          {
+            "name": "movie_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Movie Id"
+            }
+          },
+          {
+            "name": "theatre_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Theatre Id"
+            }
+          },
+          {
+            "name": "show_date",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Show Date"
+            }
+          },
+          {
+            "name": "format",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/ScreenFormat"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Format"
+            }
+          },
+          {
+            "name": "language",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Language"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/ShowOut"
+                  },
+                  "title": "Response List Shows Shows Get"
+                },
+                "example": [
+                  {
+                    "movie_id": 1,
+                    "theatre_id": 1,
+                    "screen_id": 1,
+                    "show_date": "2026-12-20",
+                    "show_time": "06:30 PM",
+                    "format": "2D",
+                    "language": "English",
+                    "base_price": 180,
+                    "status": "SCHEDULED",
+                    "id": 1,
+                    "created_at": "2026-12-15T12:00:00",
+                    "updated_at": "2026-12-15T12:00:00"
+                  }
+                ]
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "shows"
+        ],
+        "summary": "Create Show",
+        "operationId": "create_show_shows_post",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ShowCreate"
+              },
+              "example": {
+                "movie_id": 1,
+                "theatre_id": 1,
+                "screen_id": 1,
+                "show_date": "2026-12-20",
+                "show_time": "06:30 PM",
+                "format": "2D",
+                "language": "English",
+                "base_price": 180,
+                "status": "SCHEDULED"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ShowOut"
+                },
+                "example": {
+                  "movie_id": 1,
+                  "theatre_id": 1,
+                  "screen_id": 1,
+                  "show_date": "2026-12-20",
+                  "show_time": "06:30 PM",
+                  "format": "2D",
+                  "language": "English",
+                  "base_price": 180,
+                  "status": "SCHEDULED",
+                  "id": 1,
+                  "created_at": "2026-12-15T12:00:00",
+                  "updated_at": "2026-12-15T12:00:00"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/shows/{show_id}": {
+      "get": {
+        "tags": [
+          "shows"
+        ],
+        "summary": "Get Show",
+        "operationId": "get_show_shows__show_id__get",
+        "parameters": [
+          {
+            "name": "show_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Show Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ShowOut"
+                },
+                "example": {
+                  "movie_id": 1,
+                  "theatre_id": 1,
+                  "screen_id": 1,
+                  "show_date": "2026-12-20",
+                  "show_time": "06:30 PM",
+                  "format": "2D",
+                  "language": "English",
+                  "base_price": 180,
+                  "status": "SCHEDULED",
+                  "id": 1,
+                  "created_at": "2026-12-15T12:00:00",
+                  "updated_at": "2026-12-15T12:00:00"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "detail": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "shows"
+        ],
+        "summary": "Update Show",
+        "operationId": "update_show_shows__show_id__put",
+        "parameters": [
+          {
+            "name": "show_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Show Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ShowUpdate"
+              },
+              "example": {
+                "movie_id": 1,
+                "theatre_id": 1,
+                "screen_id": 1,
+                "show_date": "2026-12-20",
+                "show_time": "06:30 PM",
+                "format": "2D",
+                "language": "English",
+                "base_price": 180,
+                "status": "SCHEDULED"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ShowOut"
+                },
+                "example": {
+                  "movie_id": 1,
+                  "theatre_id": 1,
+                  "screen_id": 1,
+                  "show_date": "2026-12-20",
+                  "show_time": "06:30 PM",
+                  "format": "2D",
+                  "language": "English",
+                  "base_price": 180,
+                  "status": "SCHEDULED",
+                  "id": 1,
+                  "created_at": "2026-12-15T12:00:00",
+                  "updated_at": "2026-12-15T12:00:00"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "detail": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "shows"
+        ],
+        "summary": "Delete Show",
+        "operationId": "delete_show_shows__show_id__delete",
+        "parameters": [
+          {
+            "name": "show_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Show Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Deleted"
+                },
+                "example": {
+                  "deleted": true
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "detail": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/shows/{show_id}/seats": {
+      "get": {
+        "tags": [
+          "seats"
+        ],
+        "summary": "Show Seats",
+        "operationId": "show_seats_shows__show_id__seats_get",
+        "parameters": [
+          {
+            "name": "show_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Show Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/ShowSeatOut"
+                  },
+                  "title": "Response Show Seats Shows  Show Id  Seats Get"
+                },
+                "example": [
+                  {
+                    "id": 101,
+                    "show_id": 1,
+                    "seat_id": 11,
+                    "status": "AVAILABLE",
+                    "price": 180,
+                    "seat_code": "A1",
+                    "row_label": "A",
+                    "seat_number": 1,
+                    "seat_type": "REGULAR"
+                  }
+                ]
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "detail": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/shows/{show_id}/available-seats": {
+      "get": {
+        "tags": [
+          "seats"
+        ],
+        "summary": "Show Available Seats",
+        "operationId": "show_available_seats_shows__show_id__available_seats_get",
+        "parameters": [
+          {
+            "name": "show_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Show Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/ShowSeatOut"
+                  },
+                  "title": "Response Show Available Seats Shows  Show Id  Available Seats Get"
+                },
+                "example": [
+                  {
+                    "id": 101,
+                    "show_id": 1,
+                    "seat_id": 11,
+                    "status": "AVAILABLE",
+                    "price": 180,
+                    "seat_code": "A1",
+                    "row_label": "A",
+                    "seat_number": 1,
+                    "seat_type": "REGULAR"
+                  }
+                ]
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "detail": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/shows/{show_id}/hold-seats": {
+      "post": {
+        "tags": [
+          "seats"
+        ],
+        "summary": "Hold Seats",
+        "operationId": "hold_seats_shows__show_id__hold_seats_post",
+        "parameters": [
+          {
+            "name": "show_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Show Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SeatActionRequest"
+              },
+              "example": {
+                "seat_ids": [
+                  101
+                ],
+                "user_id": "user-42"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/ShowSeatOut"
+                  },
+                  "title": "Response Hold Seats Shows  Show Id  Hold Seats Post"
+                },
+                "example": [
+                  {
+                    "id": 101,
+                    "show_id": 1,
+                    "seat_id": 11,
+                    "status": "HELD",
+                    "price": 180,
+                    "seat_code": "A1",
+                    "row_label": "A",
+                    "seat_number": 1,
+                    "seat_type": "REGULAR"
+                  }
+                ]
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Reservation or state conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "detail": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/shows/{show_id}/release-seats": {
+      "post": {
+        "tags": [
+          "seats"
+        ],
+        "summary": "Release Seats",
+        "operationId": "release_seats_shows__show_id__release_seats_post",
+        "parameters": [
+          {
+            "name": "show_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Show Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SeatActionRequest"
+              },
+              "example": {
+                "seat_ids": [
+                  101
+                ],
+                "user_id": "user-42"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/ShowSeatOut"
+                  },
+                  "title": "Response Release Seats Shows  Show Id  Release Seats Post"
+                },
+                "example": [
+                  {
+                    "id": 101,
+                    "show_id": 1,
+                    "seat_id": 11,
+                    "status": "AVAILABLE",
+                    "price": 180,
+                    "seat_code": "A1",
+                    "row_label": "A",
+                    "seat_number": 1,
+                    "seat_type": "REGULAR"
+                  }
+                ]
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Reservation or state conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "detail": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/shows/{show_id}/book-seats": {
+      "post": {
+        "tags": [
+          "seats"
+        ],
+        "summary": "Book Seats Direct",
+        "description": "Mark seats booked directly (without going through the booking flow).",
+        "operationId": "book_seats_direct_shows__show_id__book_seats_post",
+        "parameters": [
+          {
+            "name": "show_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Show Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SeatActionRequest"
+              },
+              "example": {
+                "seat_ids": [
+                  101
+                ],
+                "user_id": "user-42"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/ShowSeatOut"
+                  },
+                  "title": "Response Book Seats Direct Shows  Show Id  Book Seats Post"
+                },
+                "example": [
+                  {
+                    "id": 101,
+                    "show_id": 1,
+                    "seat_id": 11,
+                    "status": "BOOKED",
+                    "price": 180,
+                    "seat_code": "A1",
+                    "row_label": "A",
+                    "seat_number": 1,
+                    "seat_type": "REGULAR"
+                  }
+                ]
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Reservation or state conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "detail": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/bookings": {
+      "get": {
+        "tags": [
+          "bookings"
+        ],
+        "summary": "List Bookings",
+        "operationId": "list_bookings_bookings_get",
+        "parameters": [
+          {
+            "name": "skip",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "default": 0,
+              "title": "Skip"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "default": 200,
+              "title": "Limit"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/BookingDetailOut"
+                  },
+                  "title": "Response List Bookings Bookings Get"
+                },
+                "example": [
+                  {
+                    "id": 1,
+                    "booking_reference": "BKG-123456ABCD",
+                    "user_id": "user-42",
+                    "show_id": 1,
+                    "subtotal": 180,
+                    "convenience_fee": 20,
+                    "total": 200,
+                    "status": "PENDING",
+                    "created_at": "2026-12-15T12:00:00",
+                    "updated_at": "2026-12-15T12:00:00",
+                    "movie_title": "Night Train",
+                    "theatre_name": "City Cinema",
+                    "screen_name": "Screen 1",
+                    "show_date": "2026-12-20",
+                    "show_time": "06:30 PM",
+                    "seat_codes": [
+                      "A1"
+                    ]
+                  }
+                ]
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "bookings"
+        ],
+        "summary": "Create Booking",
+        "operationId": "create_booking_bookings_post",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BookingCreate"
+              },
+              "example": {
+                "show_id": 1,
+                "seat_ids": [
+                  101
+                ],
+                "user_id": "user-42",
+                "convenience_fee": 20
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BookingDetailOut"
+                },
+                "example": {
+                  "id": 1,
+                  "booking_reference": "BKG-123456ABCD",
+                  "user_id": "user-42",
+                  "show_id": 1,
+                  "subtotal": 180,
+                  "convenience_fee": 20,
+                  "total": 200,
+                  "status": "PENDING",
+                  "created_at": "2026-12-15T12:00:00",
+                  "updated_at": "2026-12-15T12:00:00",
+                  "movie_title": "Night Train",
+                  "theatre_name": "City Cinema",
+                  "screen_name": "Screen 1",
+                  "show_date": "2026-12-20",
+                  "show_time": "06:30 PM",
+                  "seat_codes": [
+                    "A1"
+                  ]
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Reservation or state conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "detail": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/bookings/{booking_id}": {
+      "get": {
+        "tags": [
+          "bookings"
+        ],
+        "summary": "Get Booking",
+        "operationId": "get_booking_bookings__booking_id__get",
+        "parameters": [
+          {
+            "name": "booking_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Booking Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BookingDetailOut"
+                },
+                "example": {
+                  "id": 1,
+                  "booking_reference": "BKG-123456ABCD",
+                  "user_id": "user-42",
+                  "show_id": 1,
+                  "subtotal": 180,
+                  "convenience_fee": 20,
+                  "total": 200,
+                  "status": "PENDING",
+                  "created_at": "2026-12-15T12:00:00",
+                  "updated_at": "2026-12-15T12:00:00",
+                  "movie_title": "Night Train",
+                  "theatre_name": "City Cinema",
+                  "screen_name": "Screen 1",
+                  "show_date": "2026-12-20",
+                  "show_time": "06:30 PM",
+                  "seat_codes": [
+                    "A1"
+                  ]
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "detail": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/bookings/{booking_id}/confirm": {
+      "post": {
+        "tags": [
+          "bookings"
+        ],
+        "summary": "Confirm Booking",
+        "operationId": "confirm_booking_bookings__booking_id__confirm_post",
+        "parameters": [
+          {
+            "name": "booking_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Booking Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BookingDetailOut"
+                },
+                "example": {
+                  "id": 1,
+                  "booking_reference": "BKG-123456ABCD",
+                  "user_id": "user-42",
+                  "show_id": 1,
+                  "subtotal": 180,
+                  "convenience_fee": 20,
+                  "total": 200,
+                  "status": "CONFIRMED",
+                  "created_at": "2026-12-15T12:00:00",
+                  "updated_at": "2026-12-15T12:00:00",
+                  "movie_title": "Night Train",
+                  "theatre_name": "City Cinema",
+                  "screen_name": "Screen 1",
+                  "show_date": "2026-12-20",
+                  "show_time": "06:30 PM",
+                  "seat_codes": [
+                    "A1"
+                  ]
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "detail": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Reservation or state conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "detail": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/bookings/{booking_id}/cancel": {
+      "post": {
+        "tags": [
+          "bookings"
+        ],
+        "summary": "Cancel Booking",
+        "operationId": "cancel_booking_bookings__booking_id__cancel_post",
+        "parameters": [
+          {
+            "name": "booking_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Booking Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BookingDetailOut"
+                },
+                "example": {
+                  "id": 1,
+                  "booking_reference": "BKG-123456ABCD",
+                  "user_id": "user-42",
+                  "show_id": 1,
+                  "subtotal": 180,
+                  "convenience_fee": 20,
+                  "total": 200,
+                  "status": "CANCELLED",
+                  "created_at": "2026-12-15T12:00:00",
+                  "updated_at": "2026-12-15T12:00:00",
+                  "movie_title": "Night Train",
+                  "theatre_name": "City Cinema",
+                  "screen_name": "Screen 1",
+                  "show_date": "2026-12-20",
+                  "show_time": "06:30 PM",
+                  "seat_codes": [
+                    "A1"
+                  ]
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "detail": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/payments": {
+      "get": {
+        "tags": [
+          "payments"
+        ],
+        "summary": "List Payments",
+        "operationId": "list_payments_payments_get",
+        "parameters": [
+          {
+            "name": "skip",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "default": 0,
+              "title": "Skip"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "default": 200,
+              "title": "Limit"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/PaymentOut"
+                  },
+                  "title": "Response List Payments Payments Get"
+                },
+                "example": [
+                  {
+                    "id": 1,
+                    "booking_id": 1,
+                    "payment_reference": "PAY-123456ABCD",
+                    "amount": 200,
+                    "payment_method": "MOCK",
+                    "status": "SUCCESS",
+                    "created_at": "2026-12-15T12:00:00",
+                    "updated_at": "2026-12-15T12:00:00"
+                  }
+                ]
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/payments/mock": {
+      "post": {
+        "tags": [
+          "payments"
+        ],
+        "summary": "Create Mock Payment",
+        "operationId": "create_mock_payment_payments_mock_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PaymentCreate"
+              },
+              "example": {
+                "booking_id": 1,
+                "amount": 200,
+                "payment_method": "MOCK",
+                "force_status": "SUCCESS"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PaymentOut"
+                },
+                "example": {
+                  "id": 1,
+                  "booking_id": 1,
+                  "payment_reference": "PAY-123456ABCD",
+                  "amount": 200,
+                  "payment_method": "MOCK",
+                  "status": "SUCCESS",
+                  "created_at": "2026-12-15T12:00:00",
+                  "updated_at": "2026-12-15T12:00:00"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "detail": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Reservation or state conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "detail": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "BookingCreate": {
+        "properties": {
+          "show_id": {
+            "type": "integer",
+            "title": "Show Id"
+          },
+          "seat_ids": {
+            "items": {
+              "type": "integer"
+            },
+            "type": "array",
+            "minItems": 1,
+            "title": "Seat Ids",
+            "description": "List of show_seat ids to book"
+          },
+          "user_id": {
+            "type": "string",
+            "title": "User Id",
+            "default": "guest"
+          },
+          "convenience_fee": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Convenience Fee",
+            "default": 0.0
+          }
+        },
+        "type": "object",
+        "required": [
+          "show_id",
+          "seat_ids"
+        ],
+        "title": "BookingCreate"
+      },
+      "BookingDetailOut": {
+        "properties": {
+          "id": {
+            "type": "integer",
+            "title": "Id"
+          },
+          "booking_reference": {
+            "type": "string",
+            "title": "Booking Reference"
+          },
+          "user_id": {
+            "type": "string",
+            "title": "User Id"
+          },
+          "show_id": {
+            "type": "integer",
+            "title": "Show Id"
+          },
+          "subtotal": {
+            "type": "number",
+            "title": "Subtotal"
+          },
+          "convenience_fee": {
+            "type": "number",
+            "title": "Convenience Fee"
+          },
+          "total": {
+            "type": "number",
+            "title": "Total"
+          },
+          "status": {
+            "$ref": "#/components/schemas/BookingStatus"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Created At"
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Updated At"
+          },
+          "movie_title": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Movie Title"
+          },
+          "theatre_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Theatre Name"
+          },
+          "screen_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Screen Name"
+          },
+          "show_date": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Show Date"
+          },
+          "show_time": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Show Time"
+          },
+          "seat_codes": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Seat Codes"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "booking_reference",
+          "user_id",
+          "show_id",
+          "subtotal",
+          "convenience_fee",
+          "total",
+          "status",
+          "created_at",
+          "updated_at"
+        ],
+        "title": "BookingDetailOut"
+      },
+      "BookingStatus": {
+        "type": "string",
+        "enum": [
+          "PENDING",
+          "CONFIRMED",
+          "CANCELLED",
+          "EXPIRED"
+        ],
+        "title": "BookingStatus"
+      },
+      "GenerateSeatsRequest": {
+        "properties": {
+          "rows": {
+            "items": {
+              "$ref": "#/components/schemas/SeatLayoutRow"
+            },
+            "type": "array",
+            "title": "Rows"
+          }
+        },
+        "type": "object",
+        "required": [
+          "rows"
+        ],
+        "title": "GenerateSeatsRequest"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "MovieImportRequest": {
+        "properties": {
+          "tmdb_id": {
+            "type": "integer",
+            "title": "Tmdb Id"
+          }
+        },
+        "type": "object",
+        "required": [
+          "tmdb_id"
+        ],
+        "title": "MovieImportRequest"
+      },
+      "MovieOut": {
+        "properties": {
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "original_title": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Original Title"
+          },
+          "overview": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Overview"
+          },
+          "poster_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Poster Url"
+          },
+          "backdrop_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Backdrop Url"
+          },
+          "release_date": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Release Date"
+          },
+          "runtime": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Runtime"
+          },
+          "rating": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rating"
+          },
+          "vote_count": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Vote Count"
+          },
+          "original_language": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Original Language"
+          },
+          "genres": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Genres"
+          },
+          "id": {
+            "type": "integer",
+            "title": "Id"
+          },
+          "tmdb_id": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Tmdb Id"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Created At"
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Updated At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "title",
+          "id",
+          "created_at",
+          "updated_at"
+        ],
+        "title": "MovieOut"
+      },
+      "MovieUpdate": {
+        "properties": {
+          "title": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Title"
+          },
+          "original_title": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Original Title"
+          },
+          "overview": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Overview"
+          },
+          "poster_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Poster Url"
+          },
+          "backdrop_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Backdrop Url"
+          },
+          "release_date": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Release Date"
+          },
+          "runtime": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Runtime"
+          },
+          "rating": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rating"
+          },
+          "vote_count": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Vote Count"
+          },
+          "original_language": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Original Language"
+          },
+          "genres": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Genres"
+          }
+        },
+        "type": "object",
+        "title": "MovieUpdate"
+      },
+      "PaymentCreate": {
+        "properties": {
+          "booking_id": {
+            "type": "integer",
+            "title": "Booking Id"
+          },
+          "amount": {
+            "anyOf": [
+              {
+                "type": "number",
+                "exclusiveMinimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Amount"
+          },
+          "payment_method": {
+            "$ref": "#/components/schemas/PaymentMethod",
+            "default": "MOCK"
+          },
+          "force_status": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PaymentStatus"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "booking_id"
+        ],
+        "title": "PaymentCreate"
+      },
+      "PaymentMethod": {
+        "type": "string",
+        "enum": [
+          "UPI",
+          "CARD",
+          "NET_BANKING",
+          "MOCK"
+        ],
+        "title": "PaymentMethod"
+      },
+      "PaymentOut": {
+        "properties": {
+          "id": {
+            "type": "integer",
+            "title": "Id"
+          },
+          "booking_id": {
+            "type": "integer",
+            "title": "Booking Id"
+          },
+          "payment_reference": {
+            "type": "string",
+            "title": "Payment Reference"
+          },
+          "amount": {
+            "type": "number",
+            "title": "Amount"
+          },
+          "payment_method": {
+            "$ref": "#/components/schemas/PaymentMethod"
+          },
+          "status": {
+            "$ref": "#/components/schemas/PaymentStatus"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Created At"
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Updated At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "booking_id",
+          "payment_reference",
+          "amount",
+          "payment_method",
+          "status",
+          "created_at",
+          "updated_at"
+        ],
+        "title": "PaymentOut"
+      },
+      "PaymentStatus": {
+        "type": "string",
+        "enum": [
+          "PENDING",
+          "SUCCESS",
+          "FAILED",
+          "REFUNDED"
+        ],
+        "title": "PaymentStatus"
+      },
+      "ScreenCreate": {
+        "properties": {
+          "theatre_id": {
+            "type": "integer",
+            "title": "Theatre Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "screen_number": {
+            "type": "integer",
+            "title": "Screen Number"
+          },
+          "screen_type": {
+            "$ref": "#/components/schemas/ScreenFormat",
+            "default": "2D"
+          },
+          "total_seats": {
+            "type": "integer",
+            "title": "Total Seats",
+            "default": 0
+          }
+        },
+        "type": "object",
+        "required": [
+          "theatre_id",
+          "name",
+          "screen_number"
+        ],
+        "title": "ScreenCreate"
+      },
+      "ScreenFormat": {
+        "type": "string",
+        "enum": [
+          "2D",
+          "3D",
+          "IMAX",
+          "4DX"
+        ],
+        "title": "ScreenFormat"
+      },
+      "ScreenOut": {
+        "properties": {
+          "theatre_id": {
+            "type": "integer",
+            "title": "Theatre Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "screen_number": {
+            "type": "integer",
+            "title": "Screen Number"
+          },
+          "screen_type": {
+            "$ref": "#/components/schemas/ScreenFormat",
+            "default": "2D"
+          },
+          "total_seats": {
+            "type": "integer",
+            "title": "Total Seats",
+            "default": 0
+          },
+          "id": {
+            "type": "integer",
+            "title": "Id"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Created At"
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Updated At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "theatre_id",
+          "name",
+          "screen_number",
+          "id",
+          "created_at",
+          "updated_at"
+        ],
+        "title": "ScreenOut"
+      },
+      "ScreenUpdate": {
+        "properties": {
+          "name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Name"
+          },
+          "screen_number": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Screen Number"
+          },
+          "screen_type": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ScreenFormat"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "total_seats": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Total Seats"
+          }
+        },
+        "type": "object",
+        "title": "ScreenUpdate"
+      },
+      "SeatActionRequest": {
+        "properties": {
+          "seat_ids": {
+            "items": {
+              "type": "integer"
+            },
+            "type": "array",
+            "minItems": 1,
+            "title": "Seat Ids",
+            "description": "List of show_seat ids"
+          },
+          "user_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "User Id",
+            "default": "guest"
+          }
+        },
+        "type": "object",
+        "required": [
+          "seat_ids"
+        ],
+        "title": "SeatActionRequest"
+      },
+      "SeatLayoutRow": {
+        "properties": {
+          "row_label": {
+            "type": "string",
+            "title": "Row Label"
+          },
+          "seat_type": {
+            "$ref": "#/components/schemas/SeatType"
+          },
+          "count": {
+            "type": "integer",
+            "title": "Count"
+          },
+          "price_multiplier": {
+            "type": "number",
+            "title": "Price Multiplier",
+            "default": 1.0
+          }
+        },
+        "type": "object",
+        "required": [
+          "row_label",
+          "seat_type",
+          "count"
+        ],
+        "title": "SeatLayoutRow"
+      },
+      "SeatOut": {
+        "properties": {
+          "id": {
+            "type": "integer",
+            "title": "Id"
+          },
+          "screen_id": {
+            "type": "integer",
+            "title": "Screen Id"
+          },
+          "row_label": {
+            "type": "string",
+            "title": "Row Label"
+          },
+          "seat_number": {
+            "type": "integer",
+            "title": "Seat Number"
+          },
+          "seat_code": {
+            "type": "string",
+            "title": "Seat Code"
+          },
+          "seat_type": {
+            "$ref": "#/components/schemas/SeatType"
+          },
+          "price_multiplier": {
+            "type": "number",
+            "title": "Price Multiplier"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "screen_id",
+          "row_label",
+          "seat_number",
+          "seat_code",
+          "seat_type",
+          "price_multiplier"
+        ],
+        "title": "SeatOut"
+      },
+      "SeatStatus": {
+        "type": "string",
+        "enum": [
+          "AVAILABLE",
+          "HELD",
+          "BOOKED"
+        ],
+        "title": "SeatStatus"
+      },
+      "SeatType": {
+        "type": "string",
+        "enum": [
+          "REGULAR",
+          "PREMIUM",
+          "RECLINER"
+        ],
+        "title": "SeatType"
+      },
+      "ShowCreate": {
+        "properties": {
+          "movie_id": {
+            "type": "integer",
+            "title": "Movie Id"
+          },
+          "theatre_id": {
+            "type": "integer",
+            "title": "Theatre Id"
+          },
+          "screen_id": {
+            "type": "integer",
+            "title": "Screen Id"
+          },
+          "show_date": {
+            "type": "string",
+            "format": "date",
+            "title": "Show Date"
+          },
+          "show_time": {
+            "type": "string",
+            "title": "Show Time"
+          },
+          "format": {
+            "$ref": "#/components/schemas/ScreenFormat",
+            "default": "2D"
+          },
+          "language": {
+            "type": "string",
+            "title": "Language",
+            "default": "English"
+          },
+          "base_price": {
+            "type": "number",
+            "title": "Base Price",
+            "default": 200.0
+          },
+          "status": {
+            "$ref": "#/components/schemas/ShowStatus",
+            "default": "SCHEDULED"
+          }
+        },
+        "type": "object",
+        "required": [
+          "movie_id",
+          "theatre_id",
+          "screen_id",
+          "show_date",
+          "show_time"
+        ],
+        "title": "ShowCreate"
+      },
+      "ShowOut": {
+        "properties": {
+          "movie_id": {
+            "type": "integer",
+            "title": "Movie Id"
+          },
+          "theatre_id": {
+            "type": "integer",
+            "title": "Theatre Id"
+          },
+          "screen_id": {
+            "type": "integer",
+            "title": "Screen Id"
+          },
+          "show_date": {
+            "type": "string",
+            "format": "date",
+            "title": "Show Date"
+          },
+          "show_time": {
+            "type": "string",
+            "title": "Show Time"
+          },
+          "format": {
+            "$ref": "#/components/schemas/ScreenFormat",
+            "default": "2D"
+          },
+          "language": {
+            "type": "string",
+            "title": "Language",
+            "default": "English"
+          },
+          "base_price": {
+            "type": "number",
+            "title": "Base Price",
+            "default": 200.0
+          },
+          "status": {
+            "$ref": "#/components/schemas/ShowStatus",
+            "default": "SCHEDULED"
+          },
+          "id": {
+            "type": "integer",
+            "title": "Id"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Created At"
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Updated At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "movie_id",
+          "theatre_id",
+          "screen_id",
+          "show_date",
+          "show_time",
+          "id",
+          "created_at",
+          "updated_at"
+        ],
+        "title": "ShowOut"
+      },
+      "ShowSeatOut": {
+        "properties": {
+          "id": {
+            "type": "integer",
+            "title": "Id"
+          },
+          "show_id": {
+            "type": "integer",
+            "title": "Show Id"
+          },
+          "seat_id": {
+            "type": "integer",
+            "title": "Seat Id"
+          },
+          "status": {
+            "$ref": "#/components/schemas/SeatStatus"
+          },
+          "price": {
+            "type": "number",
+            "title": "Price"
+          },
+          "seat_code": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Seat Code"
+          },
+          "row_label": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Row Label"
+          },
+          "seat_number": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Seat Number"
+          },
+          "seat_type": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/SeatType"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "show_id",
+          "seat_id",
+          "status",
+          "price"
+        ],
+        "title": "ShowSeatOut"
+      },
+      "ShowStatus": {
+        "type": "string",
+        "enum": [
+          "SCHEDULED",
+          "CANCELLED",
+          "COMPLETED"
+        ],
+        "title": "ShowStatus"
+      },
+      "ShowUpdate": {
+        "properties": {
+          "movie_id": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Movie Id"
+          },
+          "theatre_id": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Theatre Id"
+          },
+          "screen_id": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Screen Id"
+          },
+          "show_date": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Show Date"
+          },
+          "show_time": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Show Time"
+          },
+          "format": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ScreenFormat"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "language": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Language"
+          },
+          "base_price": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Base Price"
+          },
+          "status": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ShowStatus"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "type": "object",
+        "title": "ShowUpdate"
+      },
+      "TheatreCreate": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "city": {
+            "type": "string",
+            "title": "City",
+            "default": "Chennai"
+          },
+          "area": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Area"
+          },
+          "address": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Address"
+          },
+          "latitude": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Latitude"
+          },
+          "longitude": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Longitude"
+          },
+          "description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Description"
+          }
+        },
+        "type": "object",
+        "required": [
+          "name"
+        ],
+        "title": "TheatreCreate"
+      },
+      "TheatreOut": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "city": {
+            "type": "string",
+            "title": "City",
+            "default": "Chennai"
+          },
+          "area": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Area"
+          },
+          "address": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Address"
+          },
+          "latitude": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Latitude"
+          },
+          "longitude": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Longitude"
+          },
+          "description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Description"
+          },
+          "id": {
+            "type": "integer",
+            "title": "Id"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Created At"
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Updated At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "name",
+          "id",
+          "created_at",
+          "updated_at"
+        ],
+        "title": "TheatreOut"
+      },
+      "TheatreUpdate": {
+        "properties": {
+          "name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Name"
+          },
+          "city": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "City"
+          },
+          "area": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Area"
+          },
+          "address": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Address"
+          },
+          "latitude": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Latitude"
+          },
+          "longitude": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Longitude"
+          },
+          "description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Description"
+          }
+        },
+        "type": "object",
+        "title": "TheatreUpdate"
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "ctx": {
+            "type": "object",
+            "title": "Context"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      },
+      "TMDBMovie": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "original_title": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Original Title"
+          },
+          "overview": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Overview"
+          },
+          "poster_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Poster Url"
+          },
+          "backdrop_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Backdrop Url"
+          },
+          "release_date": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Release Date"
+          },
+          "runtime": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Runtime"
+          },
+          "rating": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rating"
+          },
+          "vote_count": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Vote Count"
+          },
+          "original_language": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Original Language"
+          },
+          "genres": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Genres"
+          },
+          "tmdb_id": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Tmdb Id"
+          }
+        }
+      },
+      "Root": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "docs": {
+            "type": "string"
+          },
+          "endpoints": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "Deleted": {
+        "type": "object",
+        "properties": {
+          "deleted": {
+            "type": "boolean",
+            "const": true
+          }
+        },
+        "required": [
+          "deleted"
+        ]
+      }
+    }
+  },
+  "servers": [
+    {
+      "url": "http://localhost:8000"
+    }
+  ]
+}

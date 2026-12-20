@@ -1,0 +1,14 @@
+httpx
+langgraph
+langchain
+langchain-openai
+python-dotenv
+streamlit>=1.40
+pillow>=10.1
+qrcode>=8,<9
+fastapi
+uvicorn
+python-multipart
+
+flask
+twilio
